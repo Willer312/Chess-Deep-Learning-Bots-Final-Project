@@ -10,6 +10,8 @@ from pydantic import BaseModel
 from bots.random_bot import RandomBot
 from bots.policy_cnn import PolicyCNNBot
 from bots.value_search import ValueSearchBot
+from bots.transformer_bot import TransformerBot
+from bots.alphazero_mcts import AlphaZeroMCTSBot
 
 app = FastAPI(title="DL Chess Tournament Arena")
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -18,6 +20,8 @@ BOT_INSTANCES = {
     "Random Baseline": RandomBot("Random Baseline"),
     "Policy ResNet": PolicyCNNBot("Policy ResNet"),
     "Value Net + Alpha-Beta": ValueSearchBot("Value Net + Alpha-Beta"),
+    "Chess Transformer": TransformerBot("Chess Transformer"),
+    "AlphaZero MCTS": AlphaZeroMCTSBot("AlphaZero MCTS"),
 }
 
 STOCKFISH_PATH = Path("stockfish/stockfish.exe")
