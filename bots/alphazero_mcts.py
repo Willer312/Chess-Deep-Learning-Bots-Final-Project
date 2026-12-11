@@ -8,7 +8,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from core.base_bot import BaseBot
 from core.board_encoder import to_tensor_planes
-from core.move_vocab import ACTION_SPACE_SIZE, encode_move, get_legal_move_mask
+from core.move_vocab import ACTION_SPACE_SIZE, get_legal_move_mask, move_to_index
 
 
 class AZResBlock(nn.Module):
@@ -122,7 +122,7 @@ class AlphaZeroMCTSBot(BaseBot):
 
         priors = []
         for mv in legal_moves:
-            idx = encode_move(mv, board.turn)
+            idx = move_to_index(mv, board.turn)
             priors.append(float(probs[idx]) if 0 <= idx < ACTION_SPACE_SIZE else 1.0 / len(legal_moves))
 
         prior_sum = sum(priors)

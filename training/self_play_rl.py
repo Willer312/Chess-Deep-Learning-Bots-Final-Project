@@ -7,7 +7,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
 from bots.alphazero_mcts import AlphaZeroMCTSBot
 from core.board_encoder import encode_board_planes
-from core.move_vocab import ACTION_SPACE_SIZE, encode_move
+from core.move_vocab import ACTION_SPACE_SIZE, move_to_index
 
 
 def play_self_play_game(bot: AlphaZeroMCTSBot, max_plies: int = 120) -> list[tuple[np.ndarray, np.ndarray, float]]:
@@ -20,7 +20,7 @@ def play_self_play_game(bot: AlphaZeroMCTSBot, max_plies: int = 120) -> list[tup
 
         pi = np.zeros(ACTION_SPACE_SIZE, dtype=np.float32)
         for mv, prob in visit_dist.items():
-            idx = encode_move(mv, board.turn)
+            idx = move_to_index(mv, board.turn)
             if 0 <= idx < ACTION_SPACE_SIZE:
                 pi[idx] = prob
 
