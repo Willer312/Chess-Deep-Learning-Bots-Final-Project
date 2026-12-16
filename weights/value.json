@@ -1,0 +1,126 @@
+{
+  "data": {
+    "pgn": "../upload/lichess_elite.pgn",
+    "out": "data",
+    "games": 16000,
+    "samples": 16,
+    "start": 0,
+    "rating": 2000,
+    "seed": 42,
+    "workers": 7,
+    "unique_games": 15820,
+    "positions": [
+      226647,
+      12971,
+      13325
+    ]
+  },
+  "settings": {
+    "data": "data",
+    "out": "weights",
+    "models": [
+      "value"
+    ],
+    "device": "cpu",
+    "lr": 0.003,
+    "overwrite": false,
+    "epochs": 10,
+    "patience": 3,
+    "batch": 512,
+    "width": 24,
+    "blocks": 2,
+    "threads": 1,
+    "seed": 42
+  },
+  "config": {
+    "kind": "value",
+    "width": 24,
+    "blocks": 2
+  },
+  "parameters": 92354,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 0.802602,
+        "n": 226647
+      },
+      "val": {
+        "loss": 0.792553,
+        "n": 12971,
+        "mse": 0.7925532216573954,
+        "sign": 0.6050420168067226,
+        "decisive": 11067
+      },
+      "seconds": 4.51
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 0.786821,
+        "n": 226647
+      },
+      "val": {
+        "loss": 0.788728,
+        "n": 12971,
+        "mse": 0.7887277583160192,
+        "sign": 0.6049516580825879,
+        "decisive": 11067
+      },
+      "seconds": 4.64
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 0.776965,
+        "n": 226647
+      },
+      "val": {
+        "loss": 0.790397,
+        "n": 12971,
+        "mse": 0.7903973366546793,
+        "sign": 0.6082045721514412,
+        "decisive": 11067
+      },
+      "seconds": 3.98
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 0.765557,
+        "n": 226647
+      },
+      "val": {
+        "loss": 0.791111,
+        "n": 12971,
+        "mse": 0.7911109813433662,
+        "sign": 0.6035059184964309,
+        "decisive": 11067
+      },
+      "seconds": 4.39
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 0.750024,
+        "n": 226647
+      },
+      "val": {
+        "loss": 0.795753,
+        "n": 12971,
+        "mse": 0.7957528205359417,
+        "sign": 0.6013373091171953,
+        "decisive": 11067
+      },
+      "seconds": 4.2
+    }
+  ],
+  "selected": 2,
+  "test": {
+    "loss": 0.794276,
+    "n": 13325,
+    "mse": 0.7942763758868706,
+    "sign": 0.5969184450544586,
+    "decisive": 11293
+  }
+}

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Knights · Chess Lab</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#101416;--line:#32393e;--panel:#1a2024;--ink:#f3f3ed;--muted:#a4aeb4;--lime:#c6ee87;--size:min(48vw,calc(100vh - 270px),700px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}main{max-width:1530px;margin:auto;padding:0 3vw}
+header,.row,.bar,.identity,.player,.transport{display:flex;align-items:center;gap:10px}header,.bar,.player{justify-content:space-between}
+header{height:77px;border-bottom:1px solid var(--line);margin-bottom:22px}.logo{background:var(--lime);color:#182010;width:40px;height:40px;display:grid;place-content:center;font:30px Georgia;border-radius:12px}h1{font-size:21px;letter-spacing:-.8px;margin:0}small,.muted,label{color:var(--muted);font-size:13px}h2{font-size:17px;margin:0;letter-spacing:-.4px}h3,.tag{font-size:11px;font-weight:bold;letter-spacing:1.65px;color:var(--lime);text-transform:uppercase;margin:0}.tag{display:flex;gap:9px;align-items:center}.tag:before{content:"";height:7px;width:7px;background:var(--lime);border-radius:50%}
+button,select,input{font:inherit;border:1px solid var(--line);border-radius:8px;color:inherit;background:#242b30;padding:9px 11px;min-width:0}select,input{width:100%}select{font-size:14px}input[type=range]{padding:0;accent-color:var(--lime)}button,select{cursor:pointer}button{font-size:14px;font-weight:600}button:hover,select:hover{border-color:var(--lime)}button:disabled{opacity:.4;cursor:default}.primary{background:var(--lime);color:#15210e;border-color:transparent}button.primary:hover{background:#dcffab}.subtle{background:transparent;border-color:transparent;color:var(--muted)}.selected{color:var(--lime);background:#2b3526;border-color:#556147}
+.grid{display:grid;grid-template-columns:minmax(245px,1fr) var(--size) minmax(285px,1.1fr);gap:clamp(13px,2.3vw,42px);justify-content:center}aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px}p{margin:8px 0}.panel h3{margin-bottom:7px}.panel h2{margin-bottom:12px}.panel label{display:block;margin:10px 0 3px}.row>*{flex:1}.line{height:1px;background:var(--line);margin:13px 0}.gap{margin-top:12px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;touch-action:manipulation}.square{position:relative;padding:0;border-radius:0;border:0;background:#ebebe1;color:#647982;display:grid;place-items:center;aspect-ratio:1}.dark{background:#738e95;color:#f6f7ec}.square svg{position:absolute;width:88%;height:88%;pointer-events:none}.square.last{background:#d5e791}.square.dark.last{background:#96b362}.square.picked{box-shadow:inset 0 0 0 5px #ffa735}.option:after{content:"";position:absolute;border-radius:50%;width:27%;height:27%;background:#303c4180}.option:has(svg):after{width:80%;height:80%;background:none;border:5px solid #425b5188}.square b{font-size:clamp(9px,.84vw,13px);position:absolute;left:4%;top:0}.square i{position:absolute;right:4%;bottom:0;font:700 clamp(9px,.84vw,13px) Arial}
+.player{height:40px;font-weight:600;font-size:16px}.disc{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #899498;background:#0c1012;margin-right:8px;vertical-align:-1px}.white{background:#faf9f4}.turn{color:var(--lime)}.transport{gap:7px}.transport button{padding:10px 13px}.transport .primary{flex:1}.transport select{width:86px}.transport{margin-top:8px}#slider{margin-top:10px;display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted);font-size:11px}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child{color:var(--lime);font-weight:bold}tr:last-child td{border:0}.chip{width:9px;height:9px;border-radius:3px;margin-right:7px;display:inline-block}.matches{display:flex;flex-direction:column;gap:3px;max-height:calc(100vh - 365px);overflow:auto}.pair{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;padding:9px 7px}.pair span:first-child{opacity:.7;font:12px monospace}.pair span:last-child{font-size:12px}.pair:not(.selected){background:none;border-color:transparent}.pair:hover{border-color:#657255}
+.moves{display:grid;grid-template-columns:28px 1fr 1fr;font-size:14px;overflow:auto;max-height:calc(100vh - 575px);min-height:115px;gap:3px;scrollbar-width:thin}.moves span{padding:4px 6px;border-radius:5px;font-variant-numeric:tabular-nums}.moves .num{color:var(--muted);font-size:12px}.moves .current{color:#132010;background:var(--lime);font-weight:600}
+#status{font-size:16px;font-weight:600}#details{min-height:20px;font-size:12px;margin-bottom:8px}#err{color:#ffaca2}#end{color:var(--lime);font-weight:bold}footer{color:#808b92;font-size:11px;margin:19px 0 12px;text-align:center}a{color:inherit}
+[hidden]{display:none!important}@media(max-width:1080px){:root{--size:min(54vw,calc(100vh - 270px))}.grid{grid-template-columns:var(--size) minmax(260px,1fr)}section{grid-row:1/3;grid-column:1}aside{grid-column:2}.matches{max-height:170px}.panel{padding:14px}}
+@media(max-width:740px){.grid{display:flex;flex-direction:column}section{order:-1}header{height:auto;flex-wrap:wrap;padding:14px 0;margin-bottom:6px}.tag{font-size:10px}h1{font-size:19px}.transport button{padding:8px}.transport{gap:4px}.panel{padding:16px}.moves{max-height:160px}header .row{width:100%}#board{max-width:94vw}}
+#tabs button{flex:0 0 auto}.moves{align-content:start}.pair:disabled{opacity:.85;cursor:default}#settings input{max-width:100%}
+@media(min-width:1081px){#fixtures .matches{max-height:calc(100vh - 530px);min-height:130px}body:has(#settings[hidden]) #fixtures .matches{max-height:calc(100vh - 355px)}}
+@media(max-width:740px){#tabs{gap:2px}#tabs button{padding:8px 6px;font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="identity"><div class="logo">♞</div><div><h1>Four Knights</h1><small>Deep learning chess tournament</small></div></div>
+<div class="row" id="tabs"><button data-mode="league">Tournament</button><button data-mode="match">Match</button><button data-mode="human">Play</button><button data-mode="replay">Replay</button></div>
+<div class="tag" id="tag">Recorded games</div></header>
+<div class="grid">
+<aside>
+<div class="panel"><h3 id="modeTitle"></h3><h2 id="title"></h2>
+<div class="muted" id="desc"></div>
+<div id="settings">
+<div id="duel"><label for="w">White</label><select id="w"></select><label>Level <strong id="wval">10</strong> / 10</label><input type="range" min="1" max="10" value="10" id="wl">
+<label for="b" id="blabel">Black</label><select id="b"></select><label>Level <strong id="bval">10</strong> / 10</label><input type="range" min="1" max="10" value="10" id="bl">
+<div id="sideWrap"><label for="side">Your side</label><select id="side"><option value="white">White</option><option value="black">Black</option></select></div>
+<label for="fen">Starting FEN · optional</label><input id="fen" placeholder="Standard position"></div>
+<div id="shared"><label>All models · Level <strong id="lval">10</strong> / 10</label><input type="range" min="1" max="10" value="10" id="level"></div>
+<label for="budget">Search budget per move</label><select id="budget"><option value="75">75 ms · Quick</option><option value="200" selected>200 ms · Standard</option><option value="500">500 ms · Deep</option><option value="1500">1.5 s · Extended</option></select>
+<button id="start" class="primary gap" style="width:100%">Start tournament</button>
+</div>
+<div id="err" role="alert"></div>
+</div>
+<div class="panel" id="fixtures"><div class="bar"><h2>Fixtures</h2><small id="count"></small></div><div id="pairs" class="matches"></div></div>
+<div class="panel" id="about" hidden><h2>How to play</h2><small>Select a piece, then its destination, or drag it to move. For promotions, choose a piece when prompted.</small></div>
+</aside>
+<section>
+<div class="player" id="top"></div><div id="board" aria-label="Chess board"></div><div class="player" id="bottom"></div>
+<div class="transport"><button id="prev" title="Previous game">|◀</button><button id="back" title="Back one move">−1</button><button class="primary" id="play">▶ Play</button><button id="step" title="Next move">+1</button><button id="next" title="Next game">▶|</button>
+<select id="speed" aria-label="Playback delay"><option value="900">0.5×</option><option value="450" selected>1×</option><option value="225">2×</option><option value="90">5×</option><option value="25">18×</option><option value="0">Max</option></select><button id="flip" title="Flip board">↻</button></div>
+<input id="slider" type="range" min="0" value="0" aria-label="Replay move">
+</section>
+<aside>
+<div class="panel" id="ranking"><div class="bar"><h2>Standings</h2><small id="played"></small></div><table><thead><tr><th>MODEL</th><th>W</th><th>D</th><th>L</th><th>PTS</th></tr></thead><tbody id="table"></tbody></table>
+<div class="line"></div><div id="end"></div><small>Win 1 &nbsp; / &nbsp; Draw ½ &nbsp; / &nbsp; Loss 0</small></div>
+<div class="panel"><h3 id="phase">On the board</h3><p id="status"></p><div id="details" class="muted"></div>
+<div id="log" class="moves"></div>
+<div class="row gap"><button id="pgn">Save PGN</button><button id="all">All games</button><button id="eval" hidden>Evaluate</button></div></div>
+</aside></div>
+<footer>Four Knights &nbsp; · &nbsp; Chess pieces by <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces">Cburnett</a> via python-chess &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></footer>
+</main>
+<script>
+const D=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), keys=Object.keys(D.names), names={...D.names,Human:'You'},
+short={resnet:'ResNet',value:'Value MLP',transformer:'Transformer',az:'AZ–MCTS'},
+colors=['#a59bfa','#edb06b','#78cde3','#c6ee87'], initial='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', files='abcdefgh';
+let mode, games, idx, ply, completed, current, flipped, selected, running, generation=0,timer, busy, opts;
+const replay=()=>mode==='replay', multi=()=>replay()||mode==='league', sleepTime=()=>+$('speed').value;
+const show=(id,yes)=>$(id).hidden=!yes;
+const label=(id,value)=>$(id).textContent=value;
+function stop(){
+  clearTimeout(timer);generation++;busy=false;running=false;
+}
+function fail(e){stop();label('err',e.message);controls()}
+function switchMode(m){
+  stop();mode=m;idx=0;ply=0;completed=[];current=null;selected=null;flipped=false;
+  games=replay()?D.games:mode==='league'?D.fixtures:[];
+  show('settings',!replay());show('fixtures',multi());show('ranking',multi());show('shared',mode==='league');show('duel',!multi());show('sideWrap',mode==='human');show('about',mode==='human');
+  for(let el of $('duel').children)if(['w','wl'].includes(el.id)||el.htmlFor==='w'||el.contains($('wval')))el.hidden=mode==='human';
+  label('blabel',mode==='human'?'Opponent':'Black');label('err','');
+  label('start',mode==='league'?'Start tournament':mode==='human'?'New game':'Start match');
+  label('tag',replay()?'Recorded games':'Live arena');label('modeTitle',replay()?'Tournament replay':mode==='league'?'Tournament':'Exhibition');
+  document.querySelectorAll('#tabs button').forEach(b=>b.className=b.dataset.mode===m?'selected':'subtle');
+  if(replay()){loadReplay(0,0);return}
+  label('title',multi()?'Double round robin':mode==='human'?'Human vs model':'Model vs model');
+  label('desc',multi()?'12 games · Three openings · Colors reversed in every pairing. Draw at 120 moves.':'Choose the players and level before starting.');
+  showBoard(initial,'');label('top','Black');label('bottom','White');label('log','');label('status','Ready to play');label('details','');
+  standings();controls()
+}
+function showBoard(fen,last){
+ const board=$('board');board.replaceChildren();
+ const squares=fen.replaceAll('/','').replace(/\d/g,n=>'.'.repeat(+n));
+ for(let i=0;i<64;i++){
+  const j=flipped?63-i:i,f=files[j%8],r=8-Math.floor(j/8),sq=f+r,p=squares[j];
+  const el=document.createElement('button');el.dataset.sq=sq;el.setAttribute('aria-label',sq+' '+p);
+  el.className='square'+((i%8+Math.floor(i/8))%2?' dark':'')+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?' last':'');
+  el.innerHTML=(D.pieces[p]||'')+(i%8?'':'<b>'+r+'</b>')+(i<56?'':'<i>'+f+'</i>');
+  el.draggable=mode==='human'&&p!=='.';
+  el.onclick=()=>pick(sq);el.ondragstart=e=>{selected=sq;e.dataTransfer.setData('text/plain',sq);mark()};
+  el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();pick(sq)};
+  board.appendChild(el)
+ }
+ mark()
+}
+function mark(){
+ for(const e of $('board').children){
+  const s=e.dataset.sq;e.classList.toggle('picked',selected===s);
+  e.classList.toggle('option',!!(selected&&current?.legal?.some(m=>m.startsWith(selected+s))))
+ }
+}
+function pick(s){
+ if(mode!=='human'||!current||busy||!running||current[current.turn]!=='Human'||current.result)return;
+ let list=current.legal.filter(m=>m.startsWith(selected+s));
+ if(list.length){
+  let m=list[0];if(list.length>1){
+   const p=prompt('Promote to q, r, b or n','q')?.toLowerCase();m=list.find(u=>u[4]===p);if(!m)return
+  }
+  selected=null;request({...current,moves:[...current.moves,m]},null);return
+ }
+ selected=selected!==s&&current.legal.some(m=>m.startsWith(s))?s:null;mark()
+}
+function standings(){
+ if(!multi())return;
+ const rows=keys.map(k=>({k,w:0,d:0,l:0,p:0}));
+ for(const g of completed)for(const row of rows){
+  const white=row.k===g.white;if(!white&&row.k!==g.black)continue;
+  if(g.result==='1/2-1/2'){row.d++;row.p+=.5}
+  else if(g.result===(white?'1-0':'0-1')){row.w++;row.p++}else row.l++
+ }
+ rows.sort((a,b)=>b.p-a.p);
+ $('table').innerHTML=rows.map(r=>'<tr><td><i class="chip" style="background:'+colors[keys.indexOf(r.k)]+'"></i>'+short[r.k]+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.p.toFixed(1)+'</td></tr>').join('');
+ label('played',completed.length+' / '+games.length+' played');label('count',games.length+' games');
+ const leaders=rows.filter(r=>r.p===rows[0].p);
+ label('end',completed.length===games.length?(leaders.length>1?'Joint winners · ':'Winner · ')+leaders.map(r=>short[r.k]).join(', '):'');
+ $('pairs').replaceChildren();
+ games.forEach((g,i)=>{
+  const btn=document.createElement('button');btn.className='pair'+(i===idx?' selected':'');
+  btn.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+short[g.white]+' – '+short[g.black]+'<span>'+(completed[i]?.result?.replace('1/2-1/2','½–½')||(i===idx?'●':'·'))+'</span>';
+  if(replay())btn.onclick=()=>loadReplay(i,0);else btn.disabled=true;
+  $('pairs').append(btn)
+ });
+ let list=$('pairs'),active=list.children[idx];if(active)list.scrollTop=active.offsetTop-list.firstChild.offsetTop-list.clientHeight/2+22
+}
+function controls(){
+ for(const id of ['back','step','prev','next','slider'])show(id,replay());
+ show('play',mode!=='human');show('all',multi());show('eval',!!current?.analysis&&!multi());
+ $('pgn').disabled=!current||!!(replay()&&ply!==current.moves.length);$('all').disabled=!completed.length;
+ $('play').disabled=!current||(!replay()&&current.result&&(!multi()||idx===games.length-1));
+ label('play',running?'Ⅱ Pause':replay()?'▶ Play':'▶ Resume');
+ if(replay()){
+  $('prev').disabled=idx===0;$('next').disabled=idx===games.length-1;
+  $('back').disabled=ply===0;$('step').disabled=ply>=current.moves.length;
+  $('slider').max=current.moves.length;$('slider').value=ply
+ }
+}
+function draw(){
+ const g=current,n=replay()?ply:g.moves.length,over=n===g.moves.length&&g.result,turn=replay()?(n%2?'black':'white'):g.turn;
+ const stats=replay()?g.stats[n-g.book.length-1]:g.stats;
+ showBoard(replay()?g.boards[n]:g.board,g.moves[n-1]);
+ for(const c of ['white','black']){
+  let el=$((c==='white')!==flipped?'bottom':'top');
+  el.innerHTML='<span class="'+(turn===c&&!over?'turn':'')+'"><i class="disc '+c+'"></i>'+names[g[c]]+'</span><small>'+(g[c]==='Human'?'':('Level '+(g.level||g[c==='white'?'wl':'bl'])))+'</small>'
+ }
+ if(replay()){
+  label('title','Game '+(idx+1)+' of '+games.length);label('desc',g.opening+' · Level '+g.level+' · '+g.ms+' ms per move. Both colors play the same opening.');
+  let prev=completed.length;completed=games.slice(0,idx+(over?1:0));if(prev!==completed.length)standings();
+ }
+ label('phase',multi()?'Game '+(idx+1)+'  /  '+games.length+' · '+games[idx].opening:'On the board');
+ label('status',over?over+' · '+g.reason:(turn==='white'?'White':'Black')+' to move'+(g.check?' · Check':''));
+ label('details',stats?stats.ms+' ms  ·  Depth '+stats.depth+'  ·  '+stats.nodes+' nodes'+(stats.simulations?'  ·  '+stats.simulations+' sims':''):multi()?'Opening moves':'');
+ const start=g.fen?.split(' ')||[],offset=start[1]==='b'?1:0;
+ let html=offset?'<span class="num">'+(+start[5]||1)+'</span><span>…</span>':'';
+ for(let i=0;i<n;i++){
+  if((i+offset)%2===0)html+='<span class="num">'+((+start[5]||1)+Math.floor((i+offset)/2))+'</span>';
+  html+='<span class="'+(i===n-1?'current':'')+'">'+g.san[i]+'</span>'
+ }
+ $('log').innerHTML=html;$('log').scrollTop=$('log').scrollHeight;controls()
+}
+function loadReplay(i,n){
+ stop();idx=i;current=games[i];ply=n;draw();standings()
+}
+function tick(){
+ if(!running)return;
+ if(ply===current.moves.length){
+  if(idx===games.length-1){stop();controls();return}
+  idx++;current=games[idx];ply=0;standings()
+ }else ply++;
+ draw();timer=setTimeout(tick,ply===current.moves.length?1500:Math.max(20,sleepTime()))
+}
+async function post(path,body){
+ let response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ let data=await response.json();if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'Invalid game settings');return data
+}
+async function request(g,bot){
+ const token=generation;busy=true;
+ try{
+  const q={white:g.white,black:g.black,fen:g.fen||'',moves:g.moves,bot,wl:g.wl,bl:g.bl,ms:g.ms,difficulty:g.turn==='white'?g.wl:g.bl,seed:opts.seed+idx*10000+g.moves.length,cap:multi()?240:0};
+  const result=await post('position',q);
+  if(token!==generation)return;
+  current=result;busy=false;
+  if(current.result&&multi()){completed.push(current);standings()}
+  draw();advance()
+ }catch(e){if(token===generation)fail(e)}
+}
+function advance(){
+ if(!running||busy||!current)return;
+ if(current.result){
+  if(multi()&&idx<games.length-1){timer=setTimeout(()=>{idx++;begin()},1500);return}
+  stop();controls();return
+ }
+ const bot=current[current.turn];if(bot!=='Human')timer=setTimeout(()=>request(current,bot),mode==='human'?100:sleepTime())
+}
+function begin(){
+ let g={...opts,moves:[]};
+ if(multi()){Object.assign(g,games[idx]);g.moves=g.book;standings()}
+ current=null;selected=null;controls();request(g,null)
+}
+$('start').onclick=()=>{
+ stop();idx=0;completed=[];running=true;label('err','');
+ flipped=mode==='human'&&$('side').value==='black';
+ opts={white:$('w').value,black:$('b').value,wl:+$('wl').value,bl:+$('bl').value,ms:+$('budget').value,fen:$('fen').value.trim(),seed:Math.floor(Math.random()*1e8)};
+ if(multi()){opts.wl=opts.bl=+$('level').value;opts.fen=''}
+ if(mode==='human'){opts.white=opts.black;opts.wl=opts.bl;opts[$('side').value]='Human'}
+ begin()
+};
+$('play').onclick=()=>{
+ if(running){stop();controls();return}
+ if(replay()&&idx===games.length-1&&ply===current.moves.length)loadReplay(0,0);
+ running=true;controls();if(replay())tick();else advance()
+};
+$('prev').onclick=()=>loadReplay(idx-1,0);$('next').onclick=()=>loadReplay(idx+1,0);
+$('back').onclick=()=>loadReplay(idx,ply-1);$('step').onclick=()=>loadReplay(idx,ply+1);
+$('slider').oninput=e=>loadReplay(idx,+e.target.value);
+$('flip').onclick=()=>{flipped=!flipped;if(current)draw();else showBoard(initial,'')};
+$('eval').onclick=async()=>{const g=current;try{let e=await post('eval',{moves:g.moves,fen:g.fen});if(g===current)label('details','Stockfish · White '+e.score)}catch(e){label('err',e.message)}};
+function save(games){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([games.map(g=>g.pgn).join('\n\n')+'\n'],{type:'application/x-chess-pgn'}));a.download='FourKnights.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('pgn').onclick=()=>save([current]);$('all').onclick=()=>save(completed);
+for(const id of ['w','b'])for(const k of keys)$(id).add(new Option(names[k],k));
+$('b').value='az';
+for(const [id,dest] of [['wl','wval'],['bl','bval'],['level','lval']])$(id).oninput=()=>label(dest,$(id).value);
+for(const b of $('tabs').children){b.onclick=()=>switchMode(b.dataset.mode);b.hidden=b.dataset.mode==='replay'&&!D.games.length}
+if(!D.live)$('speed').value='90';show('tabs',D.live);switchMode(D.live?'league':'replay');
+</script></body></html>

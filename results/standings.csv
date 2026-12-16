@@ -1,0 +1,5 @@
+model,w,d,l,pts
+resnet,4,0,2,4.0
+value,3,0,3,3.0
+az,3,0,3,3.0
+transformer,2,0,4,2.0

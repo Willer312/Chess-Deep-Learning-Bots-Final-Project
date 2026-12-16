@@ -1,0 +1,120 @@
+{
+  "data": {
+    "pgn": "../upload/lichess_elite.pgn",
+    "out": "data",
+    "games": 16000,
+    "samples": 16,
+    "start": 0,
+    "rating": 2000,
+    "seed": 42,
+    "workers": 7,
+    "unique_games": 15820,
+    "positions": [
+      226647,
+      12971,
+      13325
+    ]
+  },
+  "settings": {
+    "data": "data",
+    "out": "weights",
+    "models": [
+      "resnet"
+    ],
+    "device": "cpu",
+    "lr": 0.003,
+    "overwrite": false,
+    "epochs": 5,
+    "patience": 3,
+    "batch": 256,
+    "width": 24,
+    "blocks": 2,
+    "threads": 3,
+    "seed": 42
+  },
+  "config": {
+    "kind": "resnet",
+    "width": 24,
+    "blocks": 2
+  },
+  "parameters": 29433,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 2.462363,
+        "n": 226647
+      },
+      "val": {
+        "loss": 2.139681,
+        "n": 12971,
+        "top1": 0.3646596253180171,
+        "top3": 0.6211548839719374
+      },
+      "seconds": 51.38
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 2.091738,
+        "n": 226647
+      },
+      "val": {
+        "loss": 2.022657,
+        "n": 12971,
+        "top1": 0.3845501503353635,
+        "top3": 0.6587001773186338
+      },
+      "seconds": 51.65
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 2.000094,
+        "n": 226647
+      },
+      "val": {
+        "loss": 1.973835,
+        "n": 12971,
+        "top1": 0.4002004471513376,
+        "top3": 0.6724230976794388
+      },
+      "seconds": 50.1
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 1.934878,
+        "n": 226647
+      },
+      "val": {
+        "loss": 1.943153,
+        "n": 12971,
+        "top1": 0.4064451468660859,
+        "top3": 0.6767404209390178
+      },
+      "seconds": 47.02
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 1.890453,
+        "n": 226647
+      },
+      "val": {
+        "loss": 1.936076,
+        "n": 12971,
+        "top1": 0.4082954282630483,
+        "top3": 0.6792845578598412
+      },
+      "seconds": 43.66
+    }
+  ],
+  "selected": 5,
+  "test": {
+    "loss": 1.965263,
+    "n": 13325,
+    "top1": 0.4005253283302064,
+    "top3": 0.6696435272045028
+  }
+}

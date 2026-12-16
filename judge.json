@@ -1,0 +1,60 @@
+{
+  "judge": "Stockfish 17.1",
+  "nodes": 12000,
+  "old_resnet": {
+    "n": 80,
+    "mean_capped_cp": 104.6,
+    "losses_ge_200": 13,
+    "matches": 24,
+    "mean_ms": 9.8
+  },
+  "old_transformer": {
+    "n": 80,
+    "mean_capped_cp": 223.2,
+    "losses_ge_200": 33,
+    "matches": 8,
+    "mean_ms": 7.7
+  },
+  "old_value": {
+    "n": 80,
+    "mean_capped_cp": 141.6,
+    "losses_ge_200": 24,
+    "matches": 17,
+    "mean_ms": 291.3
+  },
+  "old_az": {
+    "n": 80,
+    "mean_capped_cp": 144.2,
+    "losses_ge_200": 21,
+    "matches": 18,
+    "mean_ms": 697.0
+  },
+  "new_resnet": {
+    "n": 80,
+    "mean_capped_cp": 38.0,
+    "losses_ge_200": 2,
+    "matches": 32,
+    "mean_ms": 201.0
+  },
+  "new_value": {
+    "n": 80,
+    "mean_capped_cp": 58.9,
+    "losses_ge_200": 7,
+    "matches": 27,
+    "mean_ms": 201.0
+  },
+  "new_transformer": {
+    "n": 80,
+    "mean_capped_cp": 54.5,
+    "losses_ge_200": 4,
+    "matches": 26,
+    "mean_ms": 200.7
+  },
+  "new_az": {
+    "n": 80,
+    "mean_capped_cp": 44.2,
+    "losses_ge_200": 4,
+    "matches": 32,
+    "mean_ms": 200.7
+  }
+}
