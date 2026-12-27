@@ -1,0 +1,7 @@
+FourKnights browser edition
+Runtime: Pyodide 0.27.7 (MPL-2.0), https://github.com/pyodide/pyodide
+Python, https://docs.python.org/3/license.html
+NumPy 2.0.2 (BSD), license and notices in the distributed wheel.
+python-chess 1.11.2 (GPLv3+), Python source and license included in arena.zip.
+Chess pieces by Cburnett via python-chess (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/
+Browser engine Python source and trained parameters: ./arena.zip
